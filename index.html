@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kalender Realtime</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+
+.calendar {
+  width: 320px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #1e3a5f;
+}
+
+.nav-btn {
+  cursor: pointer;
+  background: #f3f4f6;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.day-name {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.date {
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.today {
+  background: #facc15;
+  color: black;
+  font-weight: bold;
+}
+
+.date:hover {
+  background: #e5e7eb;
+  cursor: pointer;
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="calendar">
+    <div class="header">
+      <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+      <h3 id="monthYear"></h3>
+      <button class="nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+
+
+<div class="days" id="dayNames"></div>
+<div class="days" id="dates"></div>
+
+
+  </div>
+
+  <script>
+    const monthYear = document.getElementById("monthYear");
+    const datesContainer = document.getElementById("dates");
+    const dayNamesContainer = document.getElementById("dayNames");
+
+    const dayNames = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+    dayNames.forEach(d => {
+      dayNamesContainer.innerHTML += `<div class="day-name">${d}</div>`;
+    });
+
+    let currentDate = new Date();
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      const today = new Date();
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+
+      const monthNames = [
+        "Januari","Februari","Maret","April","Mei","Juni",
+        "Juli","Agustus","September","Oktober","November","Desember"
+      ];
+
+      monthYear.innerText = `${monthNames[month]} ${year}`;
+
+      datesContainer.innerHTML = "";
+
+      for (let i = 0; i < firstDay; i++) {
+        datesContainer.innerHTML += `<div></div>`;
+      }
+
+      for (let i = 1; i <= totalDays; i++) {
+        let isToday =
+          i === today.getDate() &&
+          month === today.getMonth() &&
+          year === today.getFullYear();
+
+        datesContainer.innerHTML += `
+          <div class="date ${isToday ? "today" : ""}">
+            ${i}
+          </div>
+        `;
+      }
+    }
+
+    function changeMonth(step) {
+      currentDate.setMonth(currentDate.getMonth() + step);
+      renderCalendar();
+    }
+
+    renderCalendar();
+  </script>
+
+</body>
+</html>
